@@ -1,0 +1,28 @@
+# Compiled objects
+*.o
+*.obj
+*.lst
+*.lis
+
+# Load modules
+*.load
+
+# GnuCOBOL compiled binaries
+local/emplocal
+local/emplocal.exe
+
+# Data files (created at runtime)
+*.dat
+
+# Editor backups
+*~
+*.swp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,265 @@
+***********************************************************************
+*  EMPMAPS - BMS MAPSET FOR EMPLOYEE MANAGEMENT SYSTEM               *
+*  MAPSET : EMPSET                                                    *
+*  MAPS   : EMPMEN (MENU), EMPINQ (INQUIRY/ADD/UPDATE/DELETE)        *
+*  AUTHOR : NEHA NADEEM                                               *
+***********************************************************************
+*
+*----------------------------------------------------------------------
+*  MAPSET DEFINITION
+*----------------------------------------------------------------------
+EMPSET   DFHMSD TYPE=&SYSPARM,                                        X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               CTRL=(FREEKB,FRSET),                                    X
+               TIOAPFX=YES,                                            X
+               TERM=3270-2
+*
+***********************************************************************
+*  MAP 1: EMPMEN - MAIN MENU SCREEN                                   *
+***********************************************************************
+EMPMEN   DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+*--- TITLE LINE ---
+         DFHMDF POS=(01,20),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=BLUE,                                             X
+               INITIAL='*** EMPLOYEE MANAGEMENT SYSTEM ***'
+*
+         DFHMDF POS=(02,20),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=BLUE,                                             X
+               INITIAL='========================================='
+*
+*--- DATE AND TIME ---
+DTEFLD   DFHMDF POS=(03,02),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN
+*
+TIMFLD   DFHMDF POS=(03,65),                                           X
+               LENGTH=08,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN
+*
+*--- MENU OPTIONS ---
+         DFHMDF POS=(06,15),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='1. ADD NEW EMPLOYEE'
+*
+         DFHMDF POS=(08,15),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='2. INQUIRE EMPLOYEE RECORD'
+*
+         DFHMDF POS=(10,15),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='3. UPDATE EMPLOYEE RECORD'
+*
+         DFHMDF POS=(12,15),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='4. DELETE EMPLOYEE RECORD'
+*
+         DFHMDF POS=(14,15),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='5. EXIT'
+*
+*--- OPTION INPUT ---
+         DFHMDF POS=(17,15),                                           X
+               LENGTH=20,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='ENTER OPTION (1-5):'
+*
+OPTFLD   DFHMDF POS=(17,36),                                           X
+               LENGTH=01,                                              X
+               ATTRB=(UNPROT,BRT,NUM,IC,FSET),                        X
+               COLOR=YELLOW
+         DFHMDF POS=(17,38),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- MESSAGE LINE ---
+MSGFLD   DFHMDF POS=(20,02),                                           X
+               LENGTH=76,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=RED
+*
+*--- INSTRUCTION LINE ---
+         DFHMDF POS=(23,02),                                           X
+               LENGTH=60,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=BLUE,                                             X
+               INITIAL='ENTER=SUBMIT  CLEAR=EXIT  PF3=EXIT'
+*
+***********************************************************************
+*  MAP 2: EMPINQ - EMPLOYEE DETAIL SCREEN (ADD/INQ/UPD/DEL)          *
+***********************************************************************
+EMPINQ   DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+*--- TITLE ---
+SCRTITL  DFHMDF POS=(01,20),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=BLUE
+*
+         DFHMDF POS=(02,20),                                           X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=BLUE,                                             X
+               INITIAL='========================================='
+*
+*--- EMPLOYEE ID ---
+         DFHMDF POS=(04,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='EMPLOYEE ID  :'
+*
+EMPID    DFHMDF POS=(04,21),                                           X
+               LENGTH=06,                                              X
+               ATTRB=(UNPROT,BRT,NUM,IC,FSET),                        X
+               COLOR=YELLOW
+         DFHMDF POS=(04,28),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- EMPLOYEE NAME ---
+         DFHMDF POS=(06,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='EMPLOYEE NAME:'
+*
+EMPNM    DFHMDF POS=(06,21),                                           X
+               LENGTH=30,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(06,52),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- DEPARTMENT ---
+         DFHMDF POS=(08,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='DEPARTMENT   :'
+*
+EMPDPT   DFHMDF POS=(08,21),                                           X
+               LENGTH=20,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(08,42),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- DESIGNATION ---
+         DFHMDF POS=(10,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='DESIGNATION  :'
+*
+EMPDES   DFHMDF POS=(10,21),                                           X
+               LENGTH=20,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(10,42),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- SALARY ---
+         DFHMDF POS=(12,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='SALARY       :'
+*
+EMPSAL   DFHMDF POS=(12,21),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT,BRT,NUM,FSET),                            X
+               COLOR=YELLOW
+         DFHMDF POS=(12,32),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- JOIN DATE ---
+         DFHMDF POS=(14,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='JOIN DATE    :'
+*
+EMPJDT   DFHMDF POS=(14,21),                                           X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(14,32),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- STATUS ---
+         DFHMDF POS=(16,05),                                           X
+               LENGTH=15,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=GREEN,                                            X
+               INITIAL='STATUS       :'
+*
+EMPSTS   DFHMDF POS=(16,21),                                           X
+               LENGTH=08,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(16,30),                                           X
+               LENGTH=20,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=TURQUOISE,                                        X
+               INITIAL='(ACTIVE/INACTIVE)'
+*
+*--- CONFIRMATION FIELD (FOR DELETE) ---
+CNFFLD   DFHMDF POS=(18,05),                                           X
+               LENGTH=50,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=RED
+*
+CNFINP   DFHMDF POS=(18,56),                                           X
+               LENGTH=01,                                              X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               COLOR=YELLOW
+         DFHMDF POS=(18,58),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP
+*
+*--- MESSAGE LINE ---
+MSGFL2   DFHMDF POS=(20,02),                                           X
+               LENGTH=76,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=RED
+*
+*--- INSTRUCTION LINE ---
+         DFHMDF POS=(23,02),                                           X
+               LENGTH=70,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               COLOR=BLUE,                                             X
+               INITIAL='ENTER=SUBMIT  PF3=MAIN MENU  PF5=CLEAR  CLEAX
+               R=EXIT'
+*
+***********************************************************************
+         DFHMSD TYPE=FINAL
+         END
